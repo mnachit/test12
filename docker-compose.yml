@@ -1,0 +1,9 @@
+version: '3'
+services:
+  nextjs:
+    build:
+      context: .
+      args:
+        DOCKER_ENV: dev
+    ports:
+      - 3000:3000

@@ -1,0 +1,25 @@
+.articleContainer {
+  padding-top: 25px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10;
+}
+
+.css-1re4pg2-MuiList-root {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+  width: 100%;
+  border-radius: 8px;
+  /* border: 1px solid; */
+  border-color: rgba(0, 0, 0, 0.12);
+  background-color: #fff;
+}

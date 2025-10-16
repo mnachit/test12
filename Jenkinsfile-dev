@@ -1,0 +1,53 @@
+def COLOR_MAP = [
+    'FAILURE' : 'danger',
+    'SUCCESS' : 'good'
+]
+
+pipeline {
+  agent any
+  options {
+    buildDiscarder(logRotator(numToKeepStr: '5'))
+  }
+  environment {
+    DOCKER_IMAGE = 'itroaddocker/bogcc-ms:frontend-dev'
+    COMMIT_SHA = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+    BUILD_ARGS = " --build-arg DOCKER_ENV=dev"
+  }
+  stages {
+    stage('Docker build') {
+      steps {
+        sh 'docker build $BUILD_ARGS -t $DOCKER_IMAGE.$COMMIT_SHA .'
+      }
+    }
+    stage('Docker login') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: "itroaddocker-dockerhub", usernameVariable: 'USERNAME',  passwordVariable: 'PASSWORD')]) {
+          sh 'echo $PASSWORD | docker login -u $USERNAME --password-stdin'
+        }
+      }
+    }
+    stage('Docker push') {
+      steps {
+        sh 'docker push $DOCKER_IMAGE.$COMMIT_SHA'
+      }
+    }
+    stage('Deploy') {
+      steps {
+        //  sshagent (credentials: ['...']) {
+        //   sh 'ssh root@vps... -o StrictHostKeyChecking=no "docker service update <service_name> --image $DOCKER_IMAGE.$COMMIT_SHA --force --with-registry-auth"'
+        // }
+        sh 'echo "Deployed"'
+      }
+    }
+  }
+  post {
+      always {
+        sh 'docker image prune -af && docker logout'
+        slackSend (
+          channel: '#dhoc-jenkins',
+          color: COLOR_MAP[currentBuild.currentResult],
+          message: "*${currentBuild.currentResult}:* Job ${env.JOB_NAME} \n build ${env.BUILD_NUMBER} \n More info at: ${env.BUILD_URL}"
+        )
+      }
+  }
+}

@@ -1,0 +1,6 @@
+.husky/
+.git/
+node_modules/
+Jenkinsfile*
+commitlint.config.js
+.next

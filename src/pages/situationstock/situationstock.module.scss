@@ -1,0 +1,46 @@
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-right: 10px;
+  background-color: #f5f5f5;
+  color: #112850;
+  padding: 10px;
+  border-radius: 5px;
+  width: 100px;
+  height: 20px;
+  text-align: center;
+  font-family: Inter;
+  font-size: 13px;
+}
+
+.tab.active {
+  background-color: transparent;
+  color: #112850;
+  border: 1px solid #112850;
+  font-weight: 700;
+}
+
+.topSection {
+  width: 80%;
+  padding: 0px 40px;
+}
+
+.bottomSection {
+  padding-top: 30px;
+  padding-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.searchbar{
+  background-color: white;
+}
+
+.input{
+  color: #A0AEC0;
+}

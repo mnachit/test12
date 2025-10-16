@@ -1,0 +1,39 @@
+.popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) !important;
+  min-width: -webkit-fill-available;
+  border-radius: 2px;
+
+  &::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: rgb(214, 229, 239);
+    border-radius: 0px 10px 10px 0px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background-color: #f1f1f1;
+    border-radius:  0px 10px 10px 0px;
+  }
+
+  &::-webkit-scrollbar-corner {
+    background-color: #f1f1f1;
+    border-radius:  0px 10px 10px 0px;
+  }
+}
+
+.title {
+  font-family: 'Inter', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 31px;
+  letter-spacing: 0em;
+  text-align: left;
+  gap: 10px;
+  display: flex;
+  align-items: center;
+}
